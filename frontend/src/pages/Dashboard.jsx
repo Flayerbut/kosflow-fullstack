@@ -4,11 +4,15 @@ import AnggaranKategori from '../components/AnggaranKategori'
 import TagihanMendatang from '../components/TagihanMendatang'
 import { hitungTotal, hitungSaldo } from '../utils/transaksi'
 import ReferensiKebutuhan from '../components/ReferensiKebutuhan'
+import StatusMuat from '../components/StatusMuat'
 
 const KATEGORI_ANGGARAN = ['Makan', 'Minuman', 'Transport', 'Listrik', 'Laundry', 'Lainnya']
 
 function Dashboard({
     daftarTransaksi,
+    statusTransaksi,
+    pesanErrorTransaksi,
+    onMuatUlangTransaksi,
     batasAnggaran,
     onUbahBatas,
     daftarTagihan,
@@ -16,6 +20,15 @@ function Dashboard({
     onToggleLunas,
     onHapusTagihan,
 }) {
+    if (statusTransaksi !== 'success') {
+        return (
+            <StatusMuat
+                status={statusTransaksi}
+                pesanError={pesanErrorTransaksi}
+                onCobaLagi={onMuatUlangTransaksi}
+            />
+        )
+    }
     const totalPemasukan = hitungTotal(daftarTransaksi, 'pemasukan')
     const totalPengeluaran = hitungTotal(daftarTransaksi, 'pengeluaran')
     const saldo = hitungSaldo(daftarTransaksi)

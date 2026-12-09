@@ -1,6 +1,6 @@
 import KartuTransaksi from './KartuTransaksi'
 
-function DaftarTransaksi({ daftar, onHapus }) {
+function DaftarTransaksi({ daftar, onUbah, onHapus }) {
   return (
     <section className="rounded-xl border border-teal-200 bg-white p-5 shadow-sm">
       <h2 className="mb-3 text-lg font-semibold text-teal-800">
@@ -12,7 +12,7 @@ function DaftarTransaksi({ daftar, onHapus }) {
       ) : (
         <ul className="divide-y divide-gray-200">
           {daftar.map((t) => (
-            <KartuTransaksi key={t.id} transaksi={t} onHapus={onHapus} />
+            <KartuTransaksi key={t.id} transaksi={t} onUbah={onUbah} onHapus={onHapus} />
           ))}
         </ul>
       )}
