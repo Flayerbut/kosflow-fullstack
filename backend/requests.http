@@ -1,0 +1,65 @@
+@base = http://localhost:3000
+
+### 1. GET semua transaksi
+GET {{base}}/transaksi
+
+### 2. GET satu transaksi
+GET {{base}}/transaksi/1
+
+### 3. POST tambah transaksi (valid)
+POST {{base}}/transaksi
+Content-Type: application/json
+
+{
+  "tanggal": "2026-12-06",
+  "jenis": "pengeluaran",
+  "kategori": "Transport",
+  "nominal": 15000,
+  "metode": "E-wallet",
+  "catatan": "Ojek ke kampus"
+}
+
+### 4. PATCH ubah transaksi
+PATCH {{base}}/transaksi/2
+Content-Type: application/json
+
+{
+  "nominal": 30000,
+  "catatan": "Makan siang plus es teh"
+}
+
+### 5. DELETE hapus transaksi
+DELETE {{base}}/transaksi/5
+
+### 6. GET setelah dihapus (harus 404)
+GET {{base}}/transaksi/5
+
+### ERROR A. NotFoundException (404)
+GET {{base}}/transaksi/999
+
+### ERROR B. Validasi DTO gagal (400)
+POST {{base}}/transaksi
+Content-Type: application/json
+
+{
+  "tanggal": "bukan-tanggal",
+  "jenis": "hutang",
+  "kategori": "",
+  "nominal": -5000,
+  "metode": "Kartu kredit"
+}
+
+### ERROR C. BadRequestException, saldo tidak cukup (400)
+POST {{base}}/transaksi
+Content-Type: application/json
+
+{
+  "tanggal": "2026-12-06",
+  "jenis": "pengeluaran",
+  "kategori": "Lainnya",
+  "nominal": 999999999,
+  "metode": "Transfer"
+}
+
+### ERROR D. id bukan angka (400)
+GET {{base}}/transaksi/abc
