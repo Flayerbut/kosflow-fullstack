@@ -29,6 +29,24 @@ Frontend:
 
 Tugas 10
 
+Backend sekarang menyimpan data Transaksi secara permanen di **PostgreSQL** memakai **Prisma ORM**
+. Controller tidak diubah, hanya `TransaksiService`.
+
+Menyiapkan database:
+1. Buat database `kosflow` di PostgreSQL (lewat pgAdmin 4).
+2. Salin `backend/.env.example` menjadi `backend/.env`, lalu isi password PostgreSQL Anda.
+3. Jalankan:
+
+       cd backend
+       npm install
+       npx prisma migrate deploy
+       npm run start:dev
+
+- `prisma/schema.prisma` : model `Transaksi` dan enum `JenisTransaksi`
+- `prisma/migrations/` : migrasi awal (tabel `transaksi`)
+- `src/prisma/` : `PrismaService` dan `PrismaModule`
+- `src/transaksi/transaksi.service.ts` : CRUD memakai Prisma Client
+
 Point 1
 
 <img width="1591" height="836" alt="image" src="https://github.com/user-attachments/assets/20c2a968-8f1f-4105-9a78-51e4db4e2a2b" />
