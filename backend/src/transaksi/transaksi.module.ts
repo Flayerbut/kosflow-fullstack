@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
-import { TransaksiService } from './transaksi.service';
+import { PrismaModule } from '../prisma/prisma.module';
 import { TransaksiController } from './transaksi.controller';
+import { TransaksiService } from './transaksi.service';
 
 @Module({
+  imports: [PrismaModule],
   controllers: [TransaksiController],
   providers: [TransaksiService],
 })

@@ -1,0 +1,27 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum JenisTransaksi {
+  pemasukan
+  pengeluaran
+}
+
+model Transaksi {
+  id         Int            @id @default(autoincrement())
+  tanggal    String
+  jenis      JenisTransaksi
+  kategori   String
+  nominal    Int
+  metode     String
+  catatan    String?
+  dibuatPada DateTime       @default(now())
+
+  @@map("transaksi")
+}
