@@ -106,3 +106,7 @@ Patch
 Delete
 
 <img width="1353" height="327" alt="image" src="https://github.com/user-attachments/assets/99dd1860-b3fd-431f-b6c2-00c629ef2b16" />
+
+## Tugas 11 - JWT Auth dan Keamanan Dasar
+Aplikasi sekarang memiliki registrasi dan login. Password disimpan sebagai hash bcrypt,
+login menghasilkan JWT, dan endpoint transaksi hanya bisa diakses dengan token yang valid.
