@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutDashboard, ArrowLeftRight, Wallet } from 'lucide-react'
+import { LayoutDashboard, ArrowLeftRight, Wallet, LogOut } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 
 const MENU = [
   { to: '/', label: 'Dashboard', ikon: LayoutDashboard },
@@ -35,6 +36,8 @@ function Logo() {
 }
 
 function Layout() {
+  const { user, keluar } = useAuth()
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 md:flex">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-5 md:sticky md:top-0 md:flex md:h-screen md:overflow-y-auto">
@@ -49,12 +52,35 @@ function Layout() {
             </NavLink>
           ))}
         </nav>
-        <p className="mt-auto text-xs text-slate-400">&copy; 2026 KosFlow</p>
+        <div className="mt-auto space-y-3">
+          <div className="rounded-xl bg-slate-50 px-4 py-3">
+            <p className="truncate text-sm font-semibold">{user?.nama}</p>
+            <p className="truncate text-xs text-slate-500">{user?.email}</p>
+          </div>
+          <button
+            type="button"
+            onClick={keluar}
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+          >
+            <LogOut size={18} />
+            Keluar
+          </button>
+          <p className="px-4 text-xs text-slate-400">&copy; 2026 KosFlow</p>
+        </div>
       </aside>
 
       <div className="flex min-h-screen flex-1 flex-col">
-        <header className="sticky top-0 z-10 border-b border-slate-200 bg-white px-4 py-3 md:hidden">
+        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
           <Logo />
+          <button
+            type="button"
+            onClick={keluar}
+            aria-label="Keluar"
+            className="flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50"
+          >
+            <LogOut size={18} />
+            Keluar
+          </button>
         </header>
 
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-24 md:px-8 md:pb-8">

@@ -63,3 +63,85 @@ Content-Type: application/json
 
 ### ERROR D. id bukan angka (400)
 GET {{base}}/transaksi/abc
+
+
+### AUTH 1. Register (201)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Budi Santoso",
+  "email": "budi@example.com",
+  "password": "rahasia123"
+}
+
+### AUTH 2. Login (200, ada accessToken)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "budi@example.com",
+  "password": "rahasia123"
+}
+
+### AUTH ERROR A. Email sudah terdaftar (409)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Budi Lagi",
+  "email": "budi@example.com",
+  "password": "rahasia123"
+}
+
+### AUTH ERROR B. Password salah (401)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "budi@example.com",
+  "password": "salahsalah"
+}
+
+### AUTH ERROR C. Validasi gagal (400)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "nama": "Ani",
+  "email": "bukan-email",
+  "password": "123"
+}
+
+### T11-1. Login, simpan token (200)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "budi@example.com",
+  "password": "rahasia123"
+}
+
+###
+@token = {{login.response.body.$.accessToken}}
+
+### T11-2. Akses privat TANPA token (401)
+GET {{base}}/transaksi
+
+### T11-3. Akses privat dengan token PALSU (401)
+GET {{base}}/transaksi
+Authorization: Bearer token-palsu-123
+
+### T11-4. Akses privat DENGAN token (200)
+GET {{base}}/transaksi
+Authorization: Bearer {{token}}
+
+### T11-5. Rate limit login (kirim 6x berturut-turut, ke-6 harus 429)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "budi@example.com",
+  "password": "salahsalah"
+}
